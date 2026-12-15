@@ -79,5 +79,15 @@
       "Open a dossier and verify its portrait loads on the public site"
     ],
     "passes": true
+  },
+  {
+    "id": "mobile-layout",
+    "description": "Make the published board fit phone widths",
+    "steps": [
+      "Keep the page within 320 and 390 pixel viewports",
+      "Page through connections and open a dossier",
+      "Open episode files and search the character index on the live site"
+    ],
+    "passes": true
   }
 ]

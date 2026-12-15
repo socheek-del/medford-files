@@ -27,3 +27,9 @@
 
 - Published the repository as [socheek-del/medford-files](https://github.com/socheek-del/medford-files) and deployed the app through GitHub Actions. All eight tests passed in the build.
 - Verified the [public site](https://socheek-del.github.io/medford-files/) in the browser by opening Paige Swanson’s dossier and confirming its portrait loaded under the repository URL.
+
+## Mobile layout
+
+- Added phone-width navigation, touch-sized controls, and a paginated connection board that fits the viewport.
+- GitHub Pages run 49446637014 built and deployed the update. Verified 320 and 390 pixel viewports without horizontal overflow, board pagination, opening a dossier, episode files, and character search on the live site.
+- Updated AGENTS.md to require deploying and checking project changes on GitHub Pages.
