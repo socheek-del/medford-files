@@ -16,3 +16,9 @@
 - Cached 463 local and attributable images, including character stills and labeled performer portraits. Checked and corrected young Sheldon’s photo and removed overlapping cards from the busiest board view.
 - Verified all eight automated checks. Browser checks covered recurring and single-episode filters, Paige’s loaded character photo, the shared-credit view, episode links from a dossier, season and finale selection, and scenario persistence and reset.
 - The app is running locally on port 4173. The footage-level audit remains open because the published source records cannot establish every off-screen-credited or uncredited appearance.
+
+## Local network access
+
+- Added an optional `MEDFORD_HOST` bind address and documented LAN startup.
+- Started the server on port 4173 using the Mac’s Wi-Fi interface. Opened the board at that address and selected Paige Swanson’s dossier in the browser. Verification used the host Mac.
+- All eight automated checks passed.

@@ -13,6 +13,7 @@ const files = {
   '/src/expanded.mjs': ['src/expanded.mjs','text/javascript'],
   '/src/portraits.mjs': ['src/portraits.mjs','text/javascript'],
 };
+const host = process.env.MEDFORD_HOST ?? '127.0.0.1';
 const port = Number(process.env.PORT ?? 4173);
 const root = new URL('../', import.meta.url);
 const server = createServer(async (request,response) => {
@@ -31,4 +32,8 @@ const server = createServer(async (request,response) => {
     response.writeHead(500).end('File unavailable');
   }
 });
-server.listen(port,'127.0.0.1',() => console.log(`Medford Files at http://127.0.0.1:${server.address().port}`));
+server.listen(port,host,() => {
+  const {address,port: boundPort} = server.address();
+  const urlHost = address.includes(':') ? `[${address}]` : address;
+  console.log(`Medford Files at http://${urlHost}:${boundPort}/`);
+});

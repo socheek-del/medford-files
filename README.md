@@ -6,6 +6,8 @@ An unofficial detective board for *Young Sheldon*. Follow seven seasons of story
 
 Requires Node.js 20 or newer. Run `./init.sh` and open **http://127.0.0.1:4173/**. The app has no external runtime dependencies. Images are served locally. Set `PORT` to use a different port.
 
+To share the app with other devices on the same local network, bind it to this computer’s LAN address. For example, run `MEDFORD_HOST=192.168.1.10 npm start` and open `http://192.168.1.10:4173/` on those devices. Replace the example address with the current Wi-Fi or Ethernet address if it changes. Scenario edits are saved per browser and address.
+
 - **Connection board** shows story relationships and a second view for shared episode credits. Open a character’s dossier from a portrait or the focus selector.
 - **Series timeline** follows the central arcs from Medford High to Caltech and the adult memoir.
 - **Episode files** cover all 141 episodes, each with a synopsis, credited cast and source links.

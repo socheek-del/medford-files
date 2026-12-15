@@ -59,5 +59,15 @@
       "Write and verify eligible dossiers and relationship evidence"
     ],
     "passes": false
+  },
+  {
+    "id": "lan-access",
+    "description": "Serve the archive on an explicitly selected LAN interface",
+    "steps": [
+      "Start the server with MEDFORD_HOST set to the Mac’s LAN address",
+      "Open the LAN URL in a browser and select a character dossier",
+      "Run the existing automated checks"
+    ],
+    "passes": true
   }
 ]

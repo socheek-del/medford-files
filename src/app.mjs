@@ -25,7 +25,7 @@ function portrait(character, className, labeled) {
     return element('span',initials,`monogram ${className}`);
   }
   const img = element('img',undefined,className);
-  img.src = `/assets/portraits/${character.id}.jpg`;
+  img.src = `./assets/portraits/${character.id}.jpg`;
   img.alt = labeled ? (meta.kind === 'character' ? character.name : `Cast portrait of ${meta.actor}`) : '';
   img.loading = 'lazy';
   return img;
