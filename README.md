@@ -1,31 +1,26 @@
 # The Medford Files
 
-An unofficial detective board for *Young Sheldon*. Follow the story across seven seasons, open recurring-character dossiers, and explore how an alternate backstory or personality might change the relationships around a character.
+An unofficial detective board for *Young Sheldon*. Follow seven seasons of story summaries, open character dossiers, and explore how alternate histories and personalities could affect the relationships on the board.
 
-## Start locally
+## Run locally
 
-Requires Node.js 20 or newer. Run `./init.sh` and open **http://127.0.0.1:4173**. The project has no external runtime dependencies. Set `PORT` to use a different port.
+Requires Node.js 20 or newer. Run `./init.sh` and open **http://127.0.0.1:4173/**. The app has no external runtime dependencies. Images are served locally. Set `PORT` to use a different port.
 
-- Choose a character on the board or in the searchable index. The board shows that character’s direct ties.
-- Open **Series timeline** for the seven season summaries.
-- In **What-if scenario**, change the MBTI interpretation or write an alternate backstory. Use the three sliders to specify how the backstory changes academic or career pressure, family stability, and community support. The prose is stored as a note.
-- **Relationship impact** shows the baseline, revised score and reasons for the change. The browser saves scenario edits locally. **Reset scenario** clears all edits.
+- **Connection board** shows story relationships and a second view for shared episode credits. Open a character’s dossier from a portrait or the focus selector.
+- **Series timeline** follows the central arcs from Medford High to Caltech and the adult memoir.
+- **Episode files** cover all 141 episodes, each with a synopsis, credited cast and source links.
+- **Character index** searches names, performers and social circles. Filter to recurring characters or one-episode credits.
 
-## How scenarios work
+## Scenarios
 
-Each tie starts with an editorial baseline on a 0–100 support or affinity scale. Each gained or lost matching letter changes the score by four points. Each slider step changes relevant ties by five points per edited participant. Higher school or career pressure reduces relevant academic and work scores. Higher family stability and community support raise their respective scores. Final scores are bounded to 0–100. These simplified assumptions make the scenario reproducible. They are interpretive choices about fictional dynamics.
+Enter an alternate backstory, select an MBTI interpretation, and adjust the sliders for school and career pressure, family stability and community support. The sliders translate your backstory into model inputs while the text field keeps your notes. The chart and story threads update immediately. The browser saves edits locally. **Reset scenario** restores the starting scores and profiles.
+
+Each story tie starts with an editorial support or affinity score on a 0–100 scale. Each changed matching MBTI letter adds or removes four points relative to the starting pair. Pairs with an undetermined type use a neutral two-letter match as the reference. Each slider step changes applicable ties by five points per edited participant, with higher school or career pressure lowering applicable academic and work scores. The model clamps the result to 0–100. These are simplified rules for exploring alternate readings of the story.
 
 ## Coverage
 
-The starter edition includes 32 dossiers and 54 ties. The seven season entries summarize the main arc from Sheldon’s arrival at Medford High through Caltech and the adult memoir. The episode-by-episode cast inventory, one-off appearance index, and evidence for every recurring character are open in the feature ledger.
+The archive indexes 506 character and role profiles, with 77 recurring dossiers, 84 editorial story ties, and 463 local images. Actor portraits are labeled where used in place of a character still. Eligibility reflects published episode credits and documented story evidence. See [appearance evidence and limitations](docs/research.md) for the source cross-check and why the listed credits cannot guarantee coverage of every on-screen or uncredited appearance.
 
-## Build sequence
+## Project harness
 
-This repository applies the instructions, state, verification, scope and session lifecycle from [Learn Harness Engineering](https://github.com/walkinglabs/learn-harness-engineering#quick-start-improve-your-agent-today).
-
-1. Bootstrap the workspace with `AGENTS.md`, `init.sh`, a feature ledger and a progress log.
-2. Verify the series spine and starter dossiers, then render the network and timeline.
-3. Add the scenario editor, scoring model, and chart with a repeatable baseline.
-4. Audit episode appearances and expand the catalog using [the research protocol](docs/research.md).
-
-Run `./init.sh --check` for verification without starting the server.
+This repo follows the staged workflow in [Learn Harness Engineering](https://github.com/walkinglabs/learn-harness-engineering#quick-start-improve-your-agent-today). [AGENTS.md](AGENTS.md) defines the working process, [feature_list.json](feature_list.json) records acceptance criteria and status, and [claude-progress.md](claude-progress.md) records verification and open work. Run `./init.sh --check` to verify the repo without starting the server.

@@ -30,6 +30,26 @@
     "passes": true
   },
   {
+    "id": "published-credit-index",
+    "description": "Index the published credits and available story evidence for all 141 episodes",
+    "steps": [
+      "Validate each episode file and distinct credit count",
+      "Find a recurring dossier and a one-off credit through the index",
+      "Open an episode from a dossier and show the shared-credit graph"
+    ],
+    "passes": true
+  },
+  {
+    "id": "portraits-local",
+    "description": "Deploy the expanded board with locally served and attributed portraits",
+    "steps": [
+      "Verify image files and attribution records",
+      "Confirm a sourced character still loads on the live board",
+      "Test scenario persistence and reset after deployment"
+    ],
+    "passes": true
+  },
+  {
     "id": "episode-audit",
     "description": "Account for every identifiable character appearance and publish dossiers for characters in at least two episodes",
     "steps": [

@@ -18,8 +18,8 @@ export function score(edge, a, b, edits) {
   const pairs = [[a, nextA], [b, nextB]];
   let delta = 0;
   const reasons = [];
-  if (a.type && b.type) {
-    const match = (x, y) => [...x].filter((letter, i) => letter === y[i]).length;
+  {
+    const match = (x, y) => x && y ? [...x].filter((letter, i) => letter === y[i]).length : 2;
     const change = (match(nextA.type, nextB.type) - match(a.type, b.type)) * 4;
     if (change) reasons.push(`Type alignment ${signed(change)}`);
     delta += change;

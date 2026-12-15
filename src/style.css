@@ -84,3 +84,32 @@ footer { display:flex; justify-content:space-between; gap:12px; padding:24px 0; 
   nav button { padding-inline:9px; }
   #story article { grid-template-columns:1fr; }
 }
+
+[hidden] { display:none !important; }
+.board-controls { display:flex; flex-wrap:wrap; gap:8px 12px; }
+.board-controls select { max-width:min(51vw,270px); }
+.pin { min-height:70px; }
+.pin-photo { display:block; width:29px; height:30px; margin:1px auto 3px; object-fit:cover; object-position:50% 35%; }
+.monogram.pin-photo { height:auto; padding:6px 0; }
+.pin.current .pin-photo { width:41px; height:37px; }
+.map-note { margin:0; padding:13px 18px; color:var(--muted); font-size:.85rem; }
+.dossier-header { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.dossier-photo { display:block; width:76px; height:92px; flex:none; border:3px solid #fbefd4; box-shadow:1px 2px 5px #463a3055; object-fit:cover; object-position:50% 30%; }
+.monogram.dossier-photo { margin:0; display:grid; place-content:center; font-size:1.4rem; background:#d9bd8c; }
+.dossier-header .evidence { margin:5px 0 0 !important; }
+.cast-names { font-size:.86rem; }
+.appearances { margin:15px 0; border-top:1px solid #bba888; padding-top:8px; }
+.episode-links { display:flex; flex-wrap:wrap; gap:6px; max-height:165px; overflow:auto; margin-top:8px; }
+.episode-links button { background:#f8edd2; border:1px solid #bba888; font: .72rem/1.4 'Courier New', monospace; padding:4px 6px; }
+.episode-links button:hover { color:#873e2b; }
+#episodes { border:1px solid var(--line); background:#20221e; }
+#episode-file { padding:20px; }
+#episode-file h2 { font-size:2.4rem; }
+#episode-file > p:not(.eyebrow) { max-width:74ch; }
+.episode-sources { display:flex; flex-wrap:wrap; gap:12px; font-size:.85rem; color:var(--muted); }
+.episode-cast { display:grid; grid-template-columns:repeat(auto-fit,minmax(218px,1fr)); gap:10px; margin-top:10px; }
+.roster-card { display:flex; align-items:center; gap:11px; min-width:0; }
+.roster-photo { width:40px; height:50px; flex:none; margin:0; object-fit:cover; object-position:50% 35%; background:#3e392b; }
+.monogram.roster-photo { display:grid; place-content:center; color:var(--muted); }
+#more { margin:0 18px 18px; background:var(--ink); border:1px solid var(--line); padding:8px 12px; }
+.text-button { border:0; background:transparent; color:var(--accent); padding:4px 0; text-decoration:underline; text-underline-offset:4px; }
