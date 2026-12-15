@@ -1,0 +1,10 @@
+{
+  "name": "medford-files",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --check src/app.mjs && node --test scripts/verify.test.mjs"
+  },
+  "engines": {"node": ">=20"}
+}

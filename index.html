@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Medford Files · Young Sheldon</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="./">THE MEDFORD FILES</a>
+    <span>YOUNG SHELDON / SERIES ARCHIVE</span>
+  </header>
+  <main>
+    <div class="intro">
+      <div><p class="eyebrow">MEDFORD, TEXAS · 1989–1994</p><h1>Who shaped<br> <em>Sheldon Cooper?</em></h1></div>
+      <p>Trace the family, friendships and rivalries that shaped a childhood in East Texas. Pull on a thread to examine the people on either end.</p>
+    </div>
+    <nav aria-label="Archive views">
+      <button data-view="board" aria-pressed="true">Connection board</button>
+      <button data-view="timeline" aria-pressed="false">Series timeline</button>
+      <button data-view="directory" aria-pressed="false">Character index</button>
+    </nav>
+    <section id="board">
+      <div class="workspace">
+        <div class="board-panel">
+          <div class="bar"><h2>Connection board</h2><label>Focus <select id="focus"></select></label></div>
+          <div class="map-scroll"><div id="map"><canvas id="threads" aria-hidden="true"></canvas><div id="pins"></div></div></div>
+          <div class="legend"><span><i></i> Recorded tie</span><span><i></i> Stronger in scenario</span><span><i></i> Weaker in scenario</span></div>
+        </div>
+        <aside id="dossier" aria-label="Character dossier"></aside>
+      </div>
+      <section class="effects"><div class="bar"><h2>Relationship impact</h2><button id="reset" type="button">Reset scenario</button></div>
+        <p>Compare the baseline with your scenario. Scores represent modeled support or affinity on a 0–100 scale.</p>
+        <div id="chart"></div><span class="sr-only" id="status" role="status"></span>
+      </section>
+    </section>
+    <section id="timeline" hidden><div id="story"></div></section>
+    <section id="directory" hidden>
+      <div class="bar"><h2>Character index</h2><label>Find a character <input type="search" id="search" placeholder="Name or circle"></label></div>
+      <p>Starter dossiers for recurring characters. The complete appearance audit is in progress.</p><div id="roster"></div>
+    </section>
+    <footer><span>Unofficial series analysis · Full-series spoilers</span><a href="https://en.wikipedia.org/wiki/List_of_Young_Sheldon_episodes">Episode reference ↗</a></footer>
+  </main>
+</body>
+</html>

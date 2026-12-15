@@ -1,0 +1,43 @@
+[
+  {
+    "id": "harness",
+    "description": "Start and verify the local workspace",
+    "steps": [
+      "Read root agent instructions and progress log",
+      "Run ./init.sh --check",
+      "Start the server and request the main page and modules"
+    ],
+    "passes": true
+  },
+  {
+    "id": "starter-archive",
+    "description": "Explore the seven-season story and starter character network",
+    "steps": [
+      "Validate all dossiers and ties",
+      "Open every season on the timeline",
+      "Search the character index and follow connections to neighboring dossiers"
+    ],
+    "passes": true
+  },
+  {
+    "id": "scenario",
+    "description": "Run what-if scenarios and compare relationship scores",
+    "steps": [
+      "Verify scoring and bounds with npm test",
+      "Change a type and a background slider and see the updated chart",
+      "Reload to verify persistence and reset to verify baseline restoration"
+    ],
+    "passes": true
+  },
+  {
+    "id": "episode-audit",
+    "description": "Account for every identifiable character appearance and publish dossiers for characters in at least two episodes",
+    "steps": [
+      "Audit all 141 episodes with attributable appearance entries",
+      "Derive eligibility from distinct episode counts",
+      "Publish one-off appearances in the index",
+      "Write and verify eligible dossiers and relationship evidence"
+    ],
+    "passes": false
+  }
+]
