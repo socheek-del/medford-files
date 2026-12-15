@@ -22,3 +22,8 @@
 - Added an optional `MEDFORD_HOST` bind address and documented LAN startup.
 - Started the server on port 4173 using the Mac’s Wi-Fi interface. Opened the board at that address and selected Paige Swanson’s dossier in the browser. Verification used the host Mac.
 - All eight automated checks passed.
+
+## GitHub Pages
+
+- Published the repository as [socheek-del/medford-files](https://github.com/socheek-del/medford-files) and deployed the app through GitHub Actions. All eight tests passed in the build.
+- Verified the [public site](https://socheek-del.github.io/medford-files/) in the browser by opening Paige Swanson’s dossier and confirming its portrait loaded under the repository URL.

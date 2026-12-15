@@ -69,5 +69,15 @@
       "Run the existing automated checks"
     ],
     "passes": true
+  },
+  {
+    "id": "github-pages",
+    "description": "Publish Medford Files from a public GitHub repository",
+    "steps": [
+      "Pass npm test in the Pages build",
+      "Deploy the static artifact to GitHub Pages",
+      "Open a dossier and verify its portrait loads on the public site"
+    ],
+    "passes": true
   }
 ]
