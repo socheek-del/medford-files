@@ -28,9 +28,11 @@
         <div class="board-panel">
           <div class="bar"><h2>Connection board</h2><div class="board-controls"><label>Focus <select id="focus"></select></label><label>Threads <select id="thread-mode"><option value="story">Story relationships</option><option value="credits">Shared episode credits</option></select></label></div></div>
           <div class="map-scroll"><div id="map"><canvas id="threads" aria-hidden="true"></canvas><div id="pins"></div></div></div>
+          <div id="map-pages" class="map-pages" hidden><button id="map-prev" type="button">Previous</button><span id="map-page" aria-live="polite"></span><button id="map-next" type="button">Next</button></div>
+          <button class="dossier-jump" id="dossier-jump" type="button">View selected dossier</button>
           <div id="legend" class="legend"><span><i></i> Story tie</span><span><i></i> Stronger in scenario</span><span><i></i> Weaker in scenario</span></div>
         </div>
-        <aside id="dossier" aria-label="Character dossier"></aside>
+        <aside tabindex="-1" id="dossier" aria-label="Character dossier"></aside>
       </div>
       <section class="effects"><div class="bar"><h2>Relationship impact</h2><button id="reset" type="button">Reset scenario</button></div>
         <p>Compare the baseline with your scenario. Scores represent modeled support or affinity on a 0–100 scale.</p>

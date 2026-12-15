@@ -113,3 +113,32 @@ footer { display:flex; justify-content:space-between; gap:12px; padding:24px 0; 
 .monogram.roster-photo { display:grid; place-content:center; color:var(--muted); }
 #more { margin:0 18px 18px; background:var(--ink); border:1px solid var(--line); padding:8px 12px; }
 .text-button { border:0; background:transparent; color:var(--accent); padding:4px 0; text-decoration:underline; text-underline-offset:4px; }
+
+.map-pages { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; font-size:.82rem; }
+.map-pages button,.dossier-jump { min-height:44px; padding:6px 10px; background:var(--ink); border:1px solid var(--line); }
+.map-pages button:disabled { opacity:.45; cursor:default; }
+.dossier-jump { display:none; }
+@media (max-width:610px) {
+  main { padding-inline:12px; }
+  h1 { font-size:clamp(2.5rem,10vw,3.8rem); }
+  nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible; }
+  nav button { min-height:44px; white-space:normal; }
+  .bar { padding:12px; }
+  .board-controls { width:100%; display:grid; grid-template-columns:minmax(0,1fr); }
+  .bar label { display:grid; grid-template-columns:1fr; width:100%; }
+  .board-controls select,.board-controls input { max-width:100%; width:100%; min-height:44px; font-size:16px; }
+  #map { min-width:0; }
+  .pin { width:88px; min-height:64px; }
+  .pin.current { width:118px; }
+  #dossier { padding:16px; scroll-margin-top:12px; }
+  #dossier h2 { font-size:1.8rem; }
+  .scenario select,.scenario textarea { font-size:16px; }
+  .scenario select,.scenario input[type=range],.episode-links button { min-height:44px; }
+  .dossier-jump { display:block; margin:0 12px 10px; }
+  .chart-row { grid-template-columns:minmax(0,1fr) auto; }
+  .chart-row .track { grid-column:1/-1; grid-row:2; margin:4px 0; }
+  #roster,.episode-cast { grid-template-columns:minmax(0,1fr); }
+  footer { flex-wrap:wrap; }
+}
+
+#threads { width:100%; height:100%; }

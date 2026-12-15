@@ -9,6 +9,8 @@ const key = 'medford-scenario-v1';
 let edits = {};
 try { edits = JSON.parse(localStorage.getItem(key)) ?? {}; } catch {}
 let selected = 'sheldon';
+let boardPage = 0;
+const compactBoard = matchMedia('(max-width:610px)');
 let rosterLimit = 48;
 
 function element(tag, content, className) {
@@ -41,6 +43,7 @@ function openView(view) {
 }
 
 function select(id) {
+  boardPage = 0;
   selected = id;
   $('focus').value = id;
   if (!ties().length) $('thread-mode').value = 'credits';
@@ -66,14 +69,24 @@ function renderGraph() {
   const width = map.clientWidth;
   const community = $('thread-mode').value === 'credits';
   const matching = community ? sharedCredits(byId.get(selected)) : [];
-  const connections = community ? matching.slice(0,15) : ties();
-  const columns = Math.floor(width / 112);
-  const crowded = connections.length > 10;
+  const allConnections = community ? matching.slice(0,15) : ties();
+  const compact = compactBoard.matches;
+  const columns = Math.max(1,Math.floor(width / (compact ? 92 : 112)));
+  const pageSize = columns * 2;
+  const pageCount = Math.max(1,Math.ceil(allConnections.length / pageSize));
+  boardPage = Math.min(boardPage,pageCount - 1);
+  const connections = compact ? allConnections.slice(boardPage * pageSize,(boardPage + 1) * pageSize) : allConnections;
+  const pages = $('map-pages');
+  pages.hidden = !compact || pageCount === 1;
+  $('map-page').textContent = `Page ${boardPage + 1} of ${pageCount}`;
+  $('map-prev').disabled = boardPage === 0;
+  $('map-next').disabled = boardPage >= pageCount - 1;
+  const crowded = !compact && connections.length > 10;
   const topCount = Math.ceil(connections.length / 2);
   const topRows = Math.ceil(topCount / columns);
   const bottomRows = Math.ceil((connections.length - topCount) / columns);
-  const height = crowded ? Math.max(485,(topRows + bottomRows) * 94 + 122) : 485;
-  const centerY = crowded ? height / 2 + (topRows - bottomRows) * 47 : height / 2;
+  const height = compact ? 103 + Math.ceil(connections.length / columns) * 80 : crowded ? Math.max(485,(topRows + bottomRows) * 94 + 122) : 485;
+  const centerY = compact ? 45 : crowded ? height / 2 + (topRows - bottomRows) * 47 : height / 2;
   map.style.height = height + 'px';
   const scale = window.devicePixelRatio || 1;
   canvas.width = width * scale;
@@ -89,7 +102,7 @@ function renderGraph() {
     $('legend').after(note);
   }
   note.hidden = !community;
-  note.textContent = `Showing ${connections.length} of ${matching.length} shared-credit neighbors. Season credits can include off-screen regulars.`;
+  note.textContent = `Showing ${allConnections.length} of ${matching.length} shared-credit neighbors. Season credits can include off-screen regulars.`;
   function pin(character,x,y,active) {
     const button = element('button',undefined,active ? 'pin current' : 'pin');
     button.style.left = x + 'px';
@@ -101,7 +114,8 @@ function renderGraph() {
     if (active) button.setAttribute('aria-current','true');
     button.onclick = () => {
       select(character.id);
-      $('pins').querySelector('[aria-current]').focus();
+      if (compact) $('dossier').focus();
+      else $('pins').querySelector('[aria-current]').focus();
     };
     $('pins').append(button);
   }
@@ -109,7 +123,12 @@ function renderGraph() {
     const angle = i * 2 * Math.PI / connections.length - Math.PI / 2;
     let x = width / 2 + Math.cos(angle) * (width / 2 - 69);
     let y = centerY + Math.sin(angle) * (height / 2 - 47);
-    if (crowded) {
+    if (compact) {
+      const row = Math.floor(i / columns);
+      const rowCount = Math.min(columns,connections.length - row * columns);
+      x = width / 2 + (i % columns - (rowCount - 1) / 2) * (width / columns);
+      y = 125 + row * 80;
+    } else if (crowded) {
       const top = i < topCount;
       const position = top ? i : i - topCount;
       const row = Math.floor(position / columns);
@@ -314,7 +333,24 @@ for (const [n,title,summary] of seasons) {
 for (const button of document.querySelectorAll('[data-view]')) button.onclick = () => openView(button.dataset.view);
 selectOptions($('focus'),characters.map(c => [c.id,c.name]));
 $('focus').onchange = () => select($('focus').value);
-$('thread-mode').onchange = renderGraph;
+$('thread-mode').onchange = () => {
+  boardPage = 0;
+  renderGraph();
+};
+$('dossier-jump').onclick = () => $('dossier').focus();
+$('map-prev').onclick = () => {
+  boardPage -= 1;
+  renderGraph();
+  if ($('map-prev').disabled) $('map-next').focus();
+};
+$('map-next').onclick = () => {
+  boardPage += 1;
+  renderGraph();
+  if ($('map-next').disabled) $('map-prev').focus();
+};
+compactBoard.addEventListener('change',() => {
+  if (!$('board').hidden) renderGraph();
+});
 for (const control of [$('search'), $('coverage')]) control.oninput = () => {
   rosterLimit = 48;
   renderDirectory();
